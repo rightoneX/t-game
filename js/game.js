@@ -32,6 +32,7 @@
 
   // Piece shapes as rotation-state cell lists (state = number of CW rotations from spawn).
   // Coordinates in a bounding box, y grows down (grid convention).
+  // All pieces normalized so min-x is 0 -> piece.x is a true column index.
   const SHAPES = {
     I: [
       [[0,1],[1,1],[2,1],[3,1]],
@@ -40,10 +41,10 @@
       [[1,0],[1,1],[1,2],[1,3]],
     ],
     O: [
-      [[1,0],[2,0],[1,1],[2,1]],
-      [[1,0],[2,0],[1,1],[2,1]],
-      [[1,0],[2,0],[1,1],[2,1]],
-      [[1,0],[2,0],[1,1],[2,1]],
+      [[0,0],[1,0],[0,1],[1,1]],
+      [[0,0],[1,0],[0,1],[1,1]],
+      [[0,0],[1,0],[0,1],[1,1]],
+      [[0,0],[1,0],[0,1],[1,1]],
     ],
     T: [
       [[1,0],[0,1],[1,1],[2,1]],
@@ -59,9 +60,9 @@
     ],
     Z: [
       [[0,0],[1,0],[1,1],[2,1]],
-      [[2,0],[1,1],[2,1],[1,2]],
-      [[0,1],[1,1],[2,2],[3,2]].map(c=>[c[0],c[1]]),
       [[1,0],[0,1],[1,1],[0,2]],
+      [[0,1],[1,1],[1,2],[2,2]],
+      [[1,0],[2,0],[2,1],[1,2]],
     ],
     J: [
       [[0,0],[0,1],[1,1],[2,1]],
@@ -76,8 +77,6 @@
       [[0,0],[1,0],[1,1],[1,2]],
     ],
   };
-  // fix Z state 2 properly (guideline: bottom row shifted)
-  SHAPES.Z[2] = [[0,1],[1,1],[1,2],[2,2]];
 
   const COLORS = {
     I: '#00f0f0', O: '#f0f000', T: '#a000f0',
@@ -120,12 +119,13 @@
   }
 
   function makePiece(type) {
-    return { type, rot: 0, x: type === 'I' || type === 'O' ? 3 : 3, y: 0 };
+    return { type, rot: 0, x: 0, y: 0 };
   }
 
   function spawnPiece(type) {
     const p = makePiece(type);
-    // spawn at top; I/O centered, others rounded left already by shape coords
+    // Center horizontally: O is 2 wide -> x=4; I and 3-wide pieces -> x=3
+    if (type === 'O') p.x = 4;
     if (collides(p, p.x, p.y)) {
       triggerGameOver();
       return null;
