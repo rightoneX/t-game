@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Tetris Mobile</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="score">0</span></div>
+      <div class="hud-box"><span class="hud-label">LINES</span><span id="lines">0</span></div>
+      <div class="hud-box"><span class="hud-label">LEVEL</span><span id="level">1</span></div>
+      <div class="hud-box"><span class="hud-label">BEST</span><span id="best">0</span></div>
+    </header>
+
+    <main id="play-area">
+      <canvas id="board"></canvas>
+      <canvas id="ghost-hold" class="side-canvas" width="0" height="0"></canvas>
+      <div id="overlay" class="hidden">
+        <div id="overlay-title">TETRIS</div>
+        <div id="overlay-msg">Tap to start</div>
+      </div>
+    </main>
+
+    <footer id="controls">
+      <button id="btn-hold" class="ctl" aria-label="Hold">⬇ HOLD</button>
+      <button id="btn-left" class="ctl" aria-label="Move left">◀</button>
+      <button id="btn-down" class="ctl" aria-label="Soft drop">▼</button>
+      <button id="btn-right" class="ctl" aria-label="Move right">▶</button>
+      <button id="btn-rotate" class="ctl" aria-label="Rotate">⟳</button>
+      <button id="btn-drop" class="ctl wide" aria-label="Hard drop">DROP</button>
+    </footer>
+    <div id="hint">swipe ←/→ move · swipe ↓ drop · tap rotate · long-press hold</div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>
